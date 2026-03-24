@@ -1,0 +1,43 @@
+pipeline{
+    agent any
+    tools{
+        node.js 'NodeJS'
+    }
+    stages{
+        stage{'Checkout'}{
+            steps{
+                git 'https://github'
+            }
+        }
+        stage('Install'){
+            steps{
+                sh 'npm install'
+                sh 'npx playwright install'
+            }
+        }
+        stage('Test'){
+            steps{
+                retry(2){
+                    sh 'npx playwright test'
+                }
+            }
+        }
+        stage('Allure Report'){
+            steps{
+                allure results: [[path: 'allure-results']]
+            }
+        }
+    }
+
+    post {
+        always{
+            archriveArtifacts artifacts: 'allure-results/**'
+        }
+        success{
+            echo 'Build Passed'
+        }
+        failure{
+            echo 'Build Failed'
+        }
+    }
+}
