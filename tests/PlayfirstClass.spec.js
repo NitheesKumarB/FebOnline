@@ -26,7 +26,7 @@ test('REcording the video',async ({browser}) => {
 
     const context = await browser.newContext({
         recordVideo:{
-            dir :'recorder/'
+            dir :'recordvideo/'
         }
     });
     const page = await context.newPage();
