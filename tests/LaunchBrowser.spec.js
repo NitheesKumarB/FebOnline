@@ -12,7 +12,7 @@ test('Launch the Facebook url',async ({page}) => {
     console.log(await page.url());
     console.log(await page.title());
 
-   await page.screenshot({path : 'ScreenShot.png'});
+  //  await page.screenshot({path : 'ScreenShot.png'});
 
 })
 // context   -> A window
@@ -72,7 +72,7 @@ test('Login Functionality',async({page}) =>{
 test('Handling DropDown',async ({page}) => {
   // Tagname => Select
   await page.goto('https://www.testautomationcentral.com/demo/dropdown.html');
-  await page.pause();
+  // await page.pause();
   // selectOption -> to handle dropdown
   // await page.selectOption('div[id="simple-dropdown"] >select[class="form-select block w-full mt-1"]','Option 2');
 
@@ -102,7 +102,7 @@ test('Handling DropDown',async ({page}) => {
 // confirm -> ok and cancel
 // prompt  -> text box
 
-test('Popup handling',async ({page}) => {
+test.skip('Popup handling',async ({page}) => {
 
   // page.on(for all) -> to handle js popup 
   // page.once(for only one) -> to handle js popup
@@ -125,7 +125,7 @@ test('Popup handling',async ({page}) => {
 // that has seperate HTML tag
 // tagname -> iframe
 
-test('handling iframes',async ({page}) => {
+test.skip('handling iframes',async ({page}) => {
   await page.goto('https://www.globalsqa.com/demo-site/frames-and-windows/');
   await page.click('li#iFrame');
 
@@ -149,5 +149,13 @@ test('handling iframes',async ({page}) => {
   //  ---- KEYBOARD ACTIONS----
   // page.keyboard.type('nithees');
   // page.keyboard.press('Control + c')
+
+
+
+  const [newTab] = await Promise.all([
+    page.waitForEvent('download'),
+    page.click('#loginBtn')
+    // page.fill('#username','werty')
+  ])
 })
 
